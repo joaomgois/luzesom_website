@@ -30,7 +30,7 @@
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Calçada João do Carmo 25",
-    "postalCode": "4150-553",
+    "postalCode": "4150-426",
     "addressLocality": "Porto",
     "addressCountry": "PT"
   },
@@ -55,7 +55,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 
@@ -225,9 +225,9 @@
     <div class="contactos-grid">
       <div class="card">
         <div class="morada-list">
-          <div class="morada is-primary" role="button" tabindex="0" data-map="Calçada João do Carmo 25, 4150-553 Porto">
+          <div class="morada is-primary" role="button" tabindex="0" data-map="Calçada João do Carmo 25, 4150-426 Porto">
             <div class="label">Sede e Showroom · Porto</div>
-            <div class="addr">Calçada João do Carmo 25 (junto à Rua do Ouro)<br>4150-553 Porto</div>
+            <div class="addr">Calçada João do Carmo 25 (junto à Rua do Ouro)<br>4150-426 Porto</div>
             <div class="tel"><a href="tel:+351229385560">+351 229 385 560</a> · <a href="tel:+351220927250">+351 220 927 250</a></div>
           </div>
           <div class="morada" role="button" tabindex="0" data-map="Av. Afonso Henriques 1402, 4450-013 Matosinhos">
@@ -244,20 +244,21 @@
         </div>
         <div class="map">
           <iframe id="map-frame" title="Mapa — Luz e Som, Porto" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=Cal%C3%A7ada%20Jo%C3%A3o%20do%20Carmo%2025%2C%204150-553%20Porto&z=16&output=embed"></iframe>
+            src="https://maps.google.com/maps?q=Cal%C3%A7ada%20Jo%C3%A3o%20do%20Carmo%2025%2C%204150-426%20Porto&z=16&output=embed"></iframe>
         </div>
         <a class="map-link" id="map-link" target="_blank" rel="noopener"
-          href="https://www.google.com/maps/search/?api=1&query=Cal%C3%A7ada%20Jo%C3%A3o%20do%20Carmo%2025%2C%204150-553%20Porto">Abrir no Google Maps →</a>
+          href="https://www.google.com/maps/search/?api=1&query=Cal%C3%A7ada%20Jo%C3%A3o%20do%20Carmo%2025%2C%204150-426%20Porto">Abrir no Google Maps →</a>
       </div>
       <!--
-        FORMULÁRIO: as mensagens são enviadas por FormSubmit (formsubmit.co) para
-        o email em data-destino (info@luzesom.pt). Sem conta nem custo.
-        Na PRIMEIRA mensagem, a FormSubmit envia um email de ativação para
-        info@luzesom.pt — é preciso clicar em "Activate Form" uma vez.
-        O campo _honey é uma armadilha anti-spam (fica escondido).
+        FORMULÁRIO: as mensagens são enviadas pela Web3Forms (web3forms.com).
+        data-key = chave de acesso da Web3Forms; as mensagens vão para o email
+        com que essa chave foi criada. Para mudar o destino, crie uma chave nova
+        em web3forms.com com o outro email e substitua-a aqui.
+        data-destino só aparece na mensagem de erro (link de email).
+        O campo botcheck é uma armadilha anti-spam (fica escondido).
       -->
-      <form class="card" id="contact-form" data-destino="info@luzesom.pt" novalidate>
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form class="card" id="contact-form" data-key="ca254aad-9c46-47cd-9543-69b52825954c" data-destino="info@luzesom.pt" novalidate>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field-row">
           <input type="text" name="nome" placeholder="Nome" required autocomplete="name">
           <input type="tel" name="telefone" placeholder="Telefone" autocomplete="tel">
@@ -284,15 +285,15 @@
     <div class="footer-links">
       <a href="mailto:info@luzesom.pt">info@luzesom.pt</a>
       <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a>
-      <a href="#">Política de Privacidade</a>
+      <a href="privacidade.html">Política de Privacidade</a>
     </div>
     <div class="copy">© 2026 Luz e Som, Lda. · Porto, desde 1985</div>
   </footer>
 
 </div>
 
-<script src="js/data.js?v=9"></script>
-<script src="js/main.js?v=8"></script>
-<script src="js/analytics.js?v=2"></script>
+<script src="js/data.js?v=10"></script>
+<script src="js/main.js?v=9"></script>
+<script src="js/analytics.js?v=3"></script>
 </body>
 </html>

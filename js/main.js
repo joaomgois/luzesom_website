@@ -285,7 +285,7 @@
     });
   }
 
-  // ---- Contact form (sent by FormSubmit to data-destino) ----
+  // ---- Contact form (sent by Web3Forms; key in data-key) ----
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
   var button = form.querySelector('button[type="submit"]');
@@ -297,33 +297,38 @@
     }
     var dest = form.getAttribute('data-destino') || 'info@luzesom.pt';
     var data = new FormData(form);
-    if (data.get('_honey')) return; // spam bot
+    if (data.get('botcheck')) return; // spam bot
     var payload = {
+      access_key: form.getAttribute('data-key'),
+      subject: 'Pedido de contacto — site Luz e Som',
+      from_name: 'Site Luz e Som',
+      replyto: data.get('email'),
       Nome: data.get('nome'),
       Telefone: data.get('telefone') || '—',
       Email: data.get('email'),
       'Área de interesse': data.get('area') || '—',
-      Mensagem: data.get('mensagem'),
-      _replyto: data.get('email'),
-      _subject: 'Pedido de contacto — site Luz e Som',
-      _template: 'table'
+      Mensagem: data.get('mensagem')
     };
+    // Never leave the visitor waiting: give up after 15 seconds.
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
     button.disabled = true;
     status.textContent = 'A enviar…';
-    fetch('https://formsubmit.co/ajax/' + dest, {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
     })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (!res.ok || String(res.j.success) === 'false') throw new Error(res.j.message || 'erro');
+        if (!res.ok || !res.j.success) throw new Error(res.j.message || 'erro');
         form.reset();
         status.textContent = 'Obrigado! A sua mensagem foi enviada. Entraremos em contacto em breve.';
       })
       .catch(function () {
         status.innerHTML = 'Não foi possível enviar. Escreva-nos para <a href="mailto:' + dest + '">' + dest + '</a>.';
       })
-      .then(function () { button.disabled = false; });
+      .then(function () { if (timer) clearTimeout(timer); button.disabled = false; });
   });
 })();

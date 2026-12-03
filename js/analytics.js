@@ -33,7 +33,7 @@
     b.setAttribute('aria-label', 'Cookies');
     b.innerHTML =
       '<p>Usamos cookies de análise (Google Analytics) para perceber como o site é usado. ' +
-      'Só são ativados se aceitar. <a href="#privacidade">Saber mais</a></p>' +
+      'Só são ativados se aceitar. <a href="privacidade.html">Saber mais</a></p>' +
       '<div class="cookie-actions">' +
       '<button type="button" class="cookie-no">Recusar</button>' +
       '<button type="button" class="cookie-yes">Aceitar</button>' +
